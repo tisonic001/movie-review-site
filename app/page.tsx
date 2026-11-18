@@ -30,7 +30,7 @@ export default function Home() {
 
       <div className="mx-auto max-w-3xl px-5 py-8">
         <h2 className="text-lg font-semibold text-violet-800">
-          Recently released
+          Recently released movies 
         </h2>
 
         <div className="mt-4 grid gap-4">
