@@ -7,7 +7,7 @@ export const sectionColors: Record<string, string> = {
   Music: "#0891b2",
   Visuals: "#65a30d",
   "World and Era": "#b45309",
-  Overall: "#475569",
+  Overall: "#64748b",
 };
 
 export function getSectionAverages(movieId: number) {
@@ -41,7 +41,7 @@ export default function SectionChart({ movieId }: { movieId: number }) {
       aria-label="Average score for each section"
       className="h-full w-full"
     >
-      <circle cx="50" cy="50" r={maxRadius} fill="#f5f3ff" stroke="#ddd6fe" />
+      <circle cx="50" cy="50" r={maxRadius} fill="#1c1f1d" stroke="#3a3f3c" />
       {averages.map((item, i) => {
         const radius = (item.average / 10) * maxRadius;
         const start = point(-90 + i * step, radius);
@@ -52,7 +52,7 @@ export default function SectionChart({ movieId }: { movieId: number }) {
             key={item.name}
             d={`M 50 50 L ${start.x} ${start.y} A ${radius} ${radius} 0 0 1 ${end.x} ${end.y} Z`}
             fill={sectionColors[item.name]}
-            stroke="white"
+            stroke="#0a0c0b"
             strokeWidth="1"
           >
             <title>{`${item.name}: ${item.average.toFixed(1)}/10`}</title>
