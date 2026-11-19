@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { movies } from "./movies";
-import { getTopStrengths, getVerdict } from "./ratings";
+import { fullRatings, getTopStrengths, getVerdict } from "./ratings";
 import { getSectionAverages, sectionColors } from "./SectionChart";
 import Poster from "./Poster";
 
@@ -51,7 +51,7 @@ function Strip({ movieId }: { movieId: number }) {
 export default function TasteMatch() {
   const [picked, setPicked] = useState<string[]>([]);
 
-  const sortedMovies = [...movies].sort(
+  const sortedMovies = movies.filter((m) => fullRatings[m.id]).sort(
     (a, b) => (matchFor(b.id, picked) ?? 0) - (matchFor(a.id, picked) ?? 0)
   );
 
@@ -94,7 +94,7 @@ export default function TasteMatch() {
       </div>
 
       <h2 className="mt-12 text-3xl font-black tracking-tight">
-        Recently released
+        Rated movies
       </h2>
 
       <div className="mt-5 flex snap-x gap-5 overflow-x-auto pb-4">
@@ -106,7 +106,7 @@ export default function TasteMatch() {
           return (
             <Link
               key={movie.id}
-              href={`/movie/${movie.id}`}
+              href={`/movie/${movie.id}/reviews`}
               className="block w-56 shrink-0 snap-start"
             >
               <div className="relative">
