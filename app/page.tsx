@@ -1,28 +1,11 @@
 import Link from "next/link";
-import { movies } from "./movies";
 import Nav from "./Nav";
 import Poster from "./Poster";
 import HeroCarousel from "./HeroCarousel";
+import { loadMovies, type Movie } from "./lib/loadMovies";
+import { formatDate } from "./lib/formatDate";
 
-function time(date: string) {
-  return new Date(date).getTime();
-}
-
-const released = movies
-  .filter((m) => m.status === "released")
-  .sort((a, b) => time(b.releaseDate) - time(a.releaseDate));
-
-const comingSoon = movies
-  .filter((m) => m.status === "coming-soon")
-  .sort((a, b) => time(a.releaseDate) - time(b.releaseDate));
-
-function MovieCard({
-  movie,
-  note,
-}: {
-  movie: (typeof movies)[number];
-  note: string;
-}) {
+function MovieCard({ movie, note }: { movie: Movie; note: string }) {
   return (
     <Link
       href={`/movie/${movie.id}`}
@@ -41,16 +24,30 @@ function MovieCard({
 }
 
 export default function Home() {
+  const movies = loadMovies();
+
+  const released = movies
+    .filter((m) => m.status === "released")
+    .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+
+  const comingSoon = movies
+    .filter((m) => m.status === "coming-soon")
+    .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
+
   return (
     <main className="min-h-screen bg-[#0a0c0b] text-stone-100">
       <Nav />
-      <HeroCarousel />
+      <HeroCarousel slides={released.slice(0, 5)} />
 
       <div className="mx-auto max-w-5xl px-5 py-12">
         <h2 className="text-3xl font-black tracking-tight">Recently released</h2>
         <div className="mt-5 flex snap-x gap-4 overflow-x-auto pb-4">
           {released.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} note={movie.releaseDate} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              note={formatDate(movie.releaseDate)}
+            />
           ))}
         </div>
 
@@ -64,7 +61,7 @@ export default function Home() {
                 <MovieCard
                   key={movie.id}
                   movie={movie}
-                  note={`Releases ${movie.releaseDate}`}
+                  note={`Releases ${formatDate(movie.releaseDate)}`}
                 />
               ))}
             </div>

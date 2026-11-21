@@ -1,7 +1,9 @@
 import Nav from "../Nav";
 import TasteMatch from "../TasteMatch";
+import { loadMovies } from "../lib/loadMovies";
 
 export default function Reviews() {
+      const movies = loadMovies();
   return (
     <main className="min-h-screen bg-[#0a0c0b] text-stone-100">
       <Nav />
@@ -15,7 +17,7 @@ export default function Reviews() {
           taste.
         </p>
         <div className="mt-10">
-          <TasteMatch />
+          <TasteMatch movies={movies} />
         </div>
       </div>
     </main>

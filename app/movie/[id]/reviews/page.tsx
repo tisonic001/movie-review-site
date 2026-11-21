@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { movies } from "../../../movies";
+import { loadMovies } from "../../../lib/loadMovies";
 import { fullRatings, getTopStrengths, getVerdict } from "../../../ratings";
 import SectionChart, {
   sectionColors,
@@ -10,7 +10,7 @@ import SectionChart, {
 import Nav from "../../../Nav";
 
 export function generateStaticParams() {
-  return movies.map((m) => ({ id: String(m.id) }));
+  return loadMovies().map((m) => ({ id: String(m.id) }));
 }
 
 function badgeStyle(verdict: string) {
@@ -27,7 +27,7 @@ async function MovieReviews({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const movie = movies.find((m) => m.id === Number(id));
+  const movie = loadMovies().find((m) => m.id === Number(id));
 
   if (!movie) {
     notFound();
@@ -35,8 +35,8 @@ async function MovieReviews({
 
   const sections = fullRatings[movie.id];
   const averages = getSectionAverages(movie.id);
-  const topStrengths = getTopStrengths(movie.id, movie.strengths);
-  const verdict = getVerdict(movie.id, movie.verdict, movie.inTheatres);
+  const topStrengths = getTopStrengths(movie.id);
+  const verdict = getVerdict(movie.id, movie.inTheatres);
 
   return (
     <div className="mx-auto max-w-5xl px-5 pb-16">

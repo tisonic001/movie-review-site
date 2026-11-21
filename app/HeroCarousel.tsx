@@ -2,20 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { movies } from "./movies";
+import type { Movie } from "./lib/loadMovies";
+import { formatDate } from "./lib/formatDate";
 import { posterLook } from "./Poster";
 
-const slides = movies
-  .filter((m) => m.status === "released")
-  .sort(
-    (a, b) =>
-      new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
-  )
-  .slice(0, 5);
 
-export default function HeroCarousel() {
+
+export default function HeroCarousel({ slides }: { slides: Movie[] }) {
   const [index, setIndex] = useState(0);
   const movie = slides[index];
+    if (!movie) return null;
 
   function go(step: number) {
     setIndex((current) => (current + step + slides.length) % slides.length);
@@ -38,7 +34,7 @@ export default function HeroCarousel() {
             {movie.inTheatres ? "In theatres" : "OTT release"}
           </span>
           <span className="text-sm text-stone-200">
-            Released {movie.releaseDate}
+            Released {formatDate(movie.releaseDate)}
           </span>
         </div>
 

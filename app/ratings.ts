@@ -195,12 +195,9 @@ export const fullRatings: Record<number, Section[]> = {
   ],
 };
 
-export function getTopStrengths(
-  movieId: number,
-  fallback: { name: string; score: number }[]
-) {
+export function getTopStrengths(movieId: number) {
   const sections = fullRatings[movieId];
-  if (!sections) return fallback;
+  if (!sections) return [];
 
   return sections
     .flatMap((section) => section.items)
@@ -208,13 +205,9 @@ export function getTopStrengths(
     .slice(0, 3);
 }
 
-export function getVerdict(
-  movieId: number,
-  fallback: string,
-  inTheatres: boolean = true
-) {
+export function getVerdict(movieId: number, inTheatres: boolean = true) {
   const sections = fullRatings[movieId];
-  if (!sections) return fallback;
+  if (!sections) return "Not rated yet";
 
   const all = sections.flatMap((section) => section.items);
 

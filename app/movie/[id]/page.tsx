@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { movies } from "../../movies";
+import { loadMovies } from "../../lib/loadMovies";
+import { formatDate } from "../../lib/formatDate";
 import { fullRatings } from "../../ratings";
 import Nav from "../../Nav";
 import Poster from "../../Poster";
 
 export function generateStaticParams() {
-  return movies.map((m) => ({ id: String(m.id) }));
+  return loadMovies().map((m) => ({ id: String(m.id) }));
 }
 
 function Detail({ label, value }: { label: string; value: string }) {
@@ -25,7 +26,7 @@ async function MovieDetails({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const movie = movies.find((m) => m.id === Number(id));
+  const movie = loadMovies().find((m) => m.id === Number(id));
 
   if (!movie) {
     notFound();
@@ -71,7 +72,10 @@ async function MovieDetails({
               </p>
 
               <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
-                <Detail label="Release date" value={movie.releaseDate} />
+                <Detail
+                  label="Release date"
+                  value={formatDate(movie.releaseDate)}
+                />
                 <Detail label="Runtime" value={movie.runtime} />
                 <Detail label="Certificate" value={movie.certificate} />
                 <Detail label="Where to watch" value={whereToWatch} />

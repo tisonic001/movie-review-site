@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { movies } from "./movies";
+import type { Movie } from "./lib/loadMovies";
 import { fullRatings, getTopStrengths, getVerdict } from "./ratings";
 import { getSectionAverages, sectionColors } from "./SectionChart";
 import Poster from "./Poster";
@@ -48,7 +48,7 @@ function Strip({ movieId }: { movieId: number }) {
   );
 }
 
-export default function TasteMatch() {
+export default function TasteMatch({ movies }: { movies: Movie[] }) {
   const [picked, setPicked] = useState<string[]>([]);
 
   const sortedMovies = movies.filter((m) => fullRatings[m.id]).sort(
@@ -99,8 +99,8 @@ export default function TasteMatch() {
 
       <div className="mt-5 flex snap-x gap-5 overflow-x-auto pb-4">
         {sortedMovies.map((movie) => {
-          const topStrengths = getTopStrengths(movie.id, movie.strengths);
-          const verdict = getVerdict(movie.id, movie.verdict, movie.inTheatres);
+          const topStrengths = getTopStrengths(movie.id);
+          const verdict = getVerdict(movie.id, movie.inTheatres);
           const match = matchFor(movie.id, picked);
 
           return (
